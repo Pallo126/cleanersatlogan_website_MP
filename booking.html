@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book a Cleaning | Cleaners at Logan</title>
+  <meta name="description" content="Book a professional cleaning service with Cleaners at Logan. Easy online booking for Brisbane and Logan. Bond cleaning, carpet cleaning and more." />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    /* Step progress bar */
+    .booking-progress {
+      display: flex;
+      align-items: center;
+      margin-bottom: 2.5rem;
+    }
+    .bp-step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: .4rem;
+      flex: 1;
+      position: relative;
+    }
+    .bp-step:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      top: 18px;
+      left: 50%;
+      width: 100%;
+      height: 2px;
+      background: var(--border);
+      z-index: 0;
+    }
+    .bp-step.done:not(:last-child)::after { background: var(--teal); }
+    .bp-circle {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      background: var(--white);
+      display: flex; align-items: center; justify-content: center;
+      font-size: .85rem; font-weight: 800;
+      color: var(--gray);
+      position: relative; z-index: 1;
+      transition: all .3s;
+    }
+    .bp-step.active .bp-circle { border-color: var(--teal); color: var(--teal); background: rgba(10,188,188,.08); }
+    .bp-step.done .bp-circle { border-color: var(--green); background: var(--green); color: var(--white); }
+    .bp-label { font-size: .75rem; font-weight: 600; color: var(--gray); text-align: center; }
+    .bp-step.active .bp-label { color: var(--teal); }
+    .bp-step.done .bp-label { color: var(--green); }
+
+    /* Step panels */
+    .booking-step-panel { display: none; }
+    .booking-step-panel.active { display: block; }
+
+    /* Nav buttons */
+    .step-nav {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      gap: 1rem;
+    }
+    .btn-back {
+      background: transparent;
+      border: 2px solid var(--border);
+      color: var(--gray);
+    }
+    .btn-back:hover { border-color: var(--navy); color: var(--navy); }
+
+    /* Room counter */
+    .room-counter {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .counter-btn {
+      width: 34px; height: 34px;
+      border-radius: 8px;
+      border: 2px solid var(--border);
+      background: var(--white);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--navy);
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: all .2s;
+    }
+    .counter-btn:hover { border-color: var(--teal); color: var(--teal); }
+    .counter-val {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--navy);
+      min-width: 28px;
+      text-align: center;
+    }
+    .room-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: .9rem 1rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      margin-bottom: .75rem;
+    }
+    .room-label { font-weight: 600; color: var(--navy); display: flex; align-items: center; gap: .6rem; }
+    .room-label .ricon { color: var(--teal); width: 18px; text-align: center; }
+
+    /* Extras checkboxes */
+    .extras-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: .65rem;
+    }
+    .extra-item {
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+      padding: .75rem 1rem;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all .2s;
+      font-size: .9rem;
+      font-weight: 600;
+      color: #475569;
+    }
+    .extra-item:hover { border-color: var(--teal); color: var(--navy); }
+    .extra-item input { accent-color: var(--teal); width: 16px; height: 16px; flex-shrink: 0; }
+    .extra-item.checked { border-color: var(--teal); background: rgba(10,188,188,.06); color: var(--navy); }
+    .extra-icon { color: var(--teal); width: 18px; text-align: center; }
+
+    /* Summary box */
+    .summary-box {
+      background: var(--light);
+      border-radius: 12px;
+      padding: 1.5rem;
+      border: 1px solid var(--border);
+      margin-bottom: 1.5rem;
+    }
+    .summary-box h4 { color: var(--navy); margin-bottom: 1rem; font-size: 1rem; }
+    .summary-row { display: flex; justify-content: space-between; padding: .4rem 0; font-size: .9rem; color: #475569; }
+    .summary-row .skey { font-weight: 600; }
+    .summary-row .sval { color: var(--navy); font-weight: 700; }
+    .summary-divider { border: none; border-top: 1px solid var(--border); margin: .5rem 0; }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="container">
+    <div class="navbar-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-icon"><i class="fa-solid fa-house-chimney-user"></i></div>
+        <div class="logo-text"><strong>Cleaners</strong><span>at Logan</span></div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-right">
+        <a href="tel:0487145901" class="nav-phone"><i class="fa-solid fa-phone icon"></i> 0487 145 901</a>
+        <a href="booking.html" class="btn btn-primary active">Book Now</a>
+      </div>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="mobile-nav" id="mobileNav">
+    <div class="container">
+      <a href="index.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="about.html">About Us</a>
+      <a href="contact.html">Contact</a>
+      <a href="tel:0487145901"><i class="fa-solid fa-phone" style="color:var(--teal)"></i> 0487 145 901</a>
+      <a href="booking.html" class="btn btn-primary mobile-cta">Book a Cleaning</a>
+    </div>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="index.html">Home</a>
+      <i class="fa-solid fa-chevron-right" style="font-size:.65rem"></i>
+      <span>Book a Cleaning</span>
+    </div>
+    <h1>Book Your Cleaning</h1>
+    <p>Fill in the form below and we'll confirm your booking within the hour. Takes less than 3 minutes.</p>
+  </div>
+</section>
+
+<!-- BOOKING FORM SECTION -->
+<section class="booking-section">
+  <div class="container">
+    <div class="booking-wrap">
+
+      <!-- FORM -->
+      <div class="booking-form-card">
+
+        <!-- Progress -->
+        <div class="booking-progress" id="progressBar">
+          <div class="bp-step active" data-step="1">
+            <div class="bp-circle">1</div>
+            <div class="bp-label">Service</div>
+          </div>
+          <div class="bp-step" data-step="2">
+            <div class="bp-circle">2</div>
+            <div class="bp-label">Property</div>
+          </div>
+          <div class="bp-step" data-step="3">
+            <div class="bp-circle">3</div>
+            <div class="bp-label">Schedule</div>
+          </div>
+          <div class="bp-step" data-step="4">
+            <div class="bp-circle">4</div>
+            <div class="bp-label">Your Info</div>
+          </div>
+        </div>
+
+        <!-- STEP 1: Service Type -->
+        <div class="booking-step-panel active" id="step1">
+          <h3 style="color:var(--navy);margin-bottom:.5rem">What type of cleaning do you need?</h3>
+          <p style="color:var(--gray);font-size:.9rem;margin-bottom:1.5rem">Select the service that best fits your needs. Not sure? Just call us.</p>
+
+          <div class="service-types" style="grid-template-columns:repeat(3,1fr)">
+            <label class="stype-card" onclick="selectType(this,'Residential Cleaning')">
+              <div class="stype-icon">🏠</div>
+              <div class="stype-name">Residential</div>
+            </label>
+            <label class="stype-card" onclick="selectType(this,'Bond / End of Lease Cleaning')">
+              <div class="stype-icon">🔑</div>
+              <div class="stype-name">Bond Clean</div>
+            </label>
+            <label class="stype-card" onclick="selectType(this,'Deep Cleaning')">
+              <div class="stype-icon">✨</div>
+              <div class="stype-name">Deep Clean</div>
+            </label>
+            <label class="stype-card" onclick="selectType(this,'Commercial Cleaning')">
+              <div class="stype-icon">🏢</div>
+              <div class="stype-name">Commercial</div>
+            </label>
+            <label class="stype-card" onclick="selectType(this,'Carpet Cleaning')">
+              <div class="stype-icon">🪣</div>
+              <div class="stype-name">Carpet Clean</div>
+            </label>
+            <label class="stype-card" onclick="selectType(this,'Move-In / Move-Out')">
+              <div class="stype-icon">📦</div>
+              <div class="stype-name">Move In/Out</div>
+            </label>
+          </div>
+
+          <div class="form-group" style="margin-top:.5rem">
+            <label>Or describe your needs</label>
+            <select id="serviceSelect">
+              <option value="" disabled selected>Select a service</option>
+              <option>Residential / Standard Cleaning</option>
+              <option>Bond / End of Lease Cleaning</option>
+              <option>Deep Cleaning</option>
+              <option>Commercial / Office Cleaning</option>
+              <option>Carpet Cleaning</option>
+              <option>Rug Cleaning</option>
+              <option>Upholstery Cleaning</option>
+              <option>Mattress Cleaning</option>
+              <option>Window Cleaning</option>
+              <option>Oven Cleaning</option>
+              <option>Pet Stain &amp; Odour Removal</option>
+              <option>Move-In / Move-Out Cleaning</option>
+              <option>General Housekeeping</option>
+              <option>After-Hours Service</option>
+              <option>Other / Multiple Services</option>
+            </select>
+          </div>
+
+          <h4 style="color:var(--navy);margin:.5rem 0 1rem">Add-on Extras</h4>
+          <div class="extras-grid">
+            <label class="extra-item" onclick="toggleExtra(this)">
+              <input type="checkbox" /> <span class="extra-icon"><i class="fa-solid fa-fire-burner"></i></span> Oven Cleaning
+            </label>
+            <label class="extra-item" onclick="toggleExtra(this)">
+              <input type="checkbox" /> <span class="extra-icon"><i class="fa-solid fa-window-maximize"></i></span> Window Cleaning
+            </label>
+            <label class="extra-item" onclick="toggleExtra(this)">
+              <input type="checkbox" /> <span class="extra-icon"><i class="fa-solid fa-couch"></i></span> Upholstery
+            </label>
+            <label class="extra-item" onclick="toggleExtra(this)">
+              <input type="checkbox" /> <span class="extra-icon"><i class="fa-solid fa-bed"></i></span> Mattress Clean
+            </label>
+            <label class="extra-item" onclick="toggleExtra(this)">
+              <input type="checkbox" /> <span class="extra-icon"><i class="fa-solid fa-paw"></i></span> Pet Stain/Odour
+            </label>
+            <label class="extra-item" onclick="toggleExtra(this)">
+              <input type="checkbox" /> <span class="extra-icon"><i class="fa-solid fa-rug"></i></span> Rug Cleaning
+            </label>
+          </div>
+
+          <div class="step-nav">
+            <div></div>
+            <button class="btn btn-primary" onclick="goStep(2)">
+              Next: Property Details <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- STEP 2: Property Details -->
+        <div class="booking-step-panel" id="step2">
+          <h3 style="color:var(--navy);margin-bottom:.5rem">Tell us about the property</h3>
+          <p style="color:var(--gray);font-size:.9rem;margin-bottom:1.5rem">This helps us allocate the right amount of time and staff.</p>
+
+          <div class="form-group">
+            <label>Property Type</label>
+            <select id="propType">
+              <option value="" disabled selected>Select property type</option>
+              <option>House</option>
+              <option>Apartment / Unit</option>
+              <option>Townhouse</option>
+              <option>Office / Commercial</option>
+              <option>Granny Flat</option>
+              <option>Other</option>
+            </select>
+          </div>
+
+          <p style="font-weight:700;color:var(--navy);margin-bottom:.75rem;font-size:.95rem">Number of Rooms</p>
+
+          <div class="room-row">
+            <div class="room-label"><span class="ricon"><i class="fa-solid fa-bed"></i></span> Bedrooms</div>
+            <div class="room-counter">
+              <button class="counter-btn" onclick="changeCount('bedrooms',-1)">-</button>
+              <div class="counter-val" id="bedrooms">2</div>
+              <button class="counter-btn" onclick="changeCount('bedrooms',1)">+</button>
+            </div>
+          </div>
+          <div class="room-row">
+            <div class="room-label"><span class="ricon"><i class="fa-solid fa-bath"></i></span> Bathrooms</div>
+            <div class="room-counter">
+              <button class="counter-btn" onclick="changeCount('bathrooms',-1)">-</button>
+              <div class="counter-val" id="bathrooms">1</div>
+              <button class="counter-btn" onclick="changeCount('bathrooms',1)">+</button>
+            </div>
+          </div>
+          <div class="room-row">
+            <div class="room-label"><span class="ricon"><i class="fa-solid fa-couch"></i></span> Living / Lounge Rooms</div>
+            <div class="room-counter">
+              <button class="counter-btn" onclick="changeCount('living',-1)">-</button>
+              <div class="counter-val" id="living">1</div>
+              <button class="counter-btn" onclick="changeCount('living',1)">+</button>
+            </div>
+          </div>
+          <div class="room-row">
+            <div class="room-label"><span class="ricon"><i class="fa-solid fa-utensils"></i></span> Kitchens</div>
+            <div class="room-counter">
+              <button class="counter-btn" onclick="changeCount('kitchens',-1)">-</button>
+              <div class="counter-val" id="kitchens">1</div>
+              <button class="counter-btn" onclick="changeCount('kitchens',1)">+</button>
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-top:1rem">
+            <label>Property Condition</label>
+            <select id="condition">
+              <option value="" disabled selected>Select condition</option>
+              <option>Good - Regular clean needed</option>
+              <option>Average - Some areas need attention</option>
+              <option>Dirty - Needs a thorough clean</option>
+              <option>Very Dirty - Hasn't been cleaned in a while</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Full Address</label>
+            <input type="text" id="address" placeholder="Street address, Suburb, Postcode" />
+            <div class="hint"><i class="fa-solid fa-circle-info"></i> We serve Brisbane and Logan areas</div>
+          </div>
+
+          <div class="step-nav">
+            <button class="btn btn-back" onclick="goStep(1)"><i class="fa-solid fa-arrow-left"></i> Back</button>
+            <button class="btn btn-primary" onclick="goStep(3)">Next: Date &amp; Time <i class="fa-solid fa-arrow-right"></i></button>
+          </div>
+        </div>
+
+        <!-- STEP 3: Date & Time -->
+        <div class="booking-step-panel" id="step3">
+          <h3 style="color:var(--navy);margin-bottom:.5rem">When would you like us?</h3>
+          <p style="color:var(--gray);font-size:.9rem;margin-bottom:1.5rem">We operate 7 days a week. Select your preferred date and time.</p>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Preferred Date</label>
+              <input type="date" id="bookDate" />
+            </div>
+            <div class="form-group">
+              <label>Preferred Time</label>
+              <select id="bookTime">
+                <option value="" disabled selected>Select a time</option>
+                <option>7:00 AM - 9:00 AM</option>
+                <option>9:00 AM - 11:00 AM</option>
+                <option>11:00 AM - 1:00 PM</option>
+                <option>1:00 PM - 3:00 PM</option>
+                <option>3:00 PM - 5:00 PM</option>
+                <option>5:00 PM - 7:00 PM</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Frequency</label>
+            <select id="frequency">
+              <option value="" disabled selected>How often?</option>
+              <option>One-off / Single clean</option>
+              <option>Weekly</option>
+              <option>Fortnightly</option>
+              <option>Monthly</option>
+              <option>Not sure yet</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Alternate Date (optional)</label>
+            <input type="date" id="altDate" />
+            <div class="hint">Provide an alternate date in case your first choice isn't available.</div>
+          </div>
+
+          <div class="form-group">
+            <label>Special Instructions (optional)</label>
+            <textarea id="instructions" placeholder="e.g. Gate code, access instructions, areas to focus on, pets at home, specific concerns..."></textarea>
+          </div>
+
+          <div class="step-nav">
+            <button class="btn btn-back" onclick="goStep(2)"><i class="fa-solid fa-arrow-left"></i> Back</button>
+            <button class="btn btn-primary" onclick="goStep(4)">Next: Your Details <i class="fa-solid fa-arrow-right"></i></button>
+          </div>
+        </div>
+
+        <!-- STEP 4: Contact Info -->
+        <div class="booking-step-panel" id="step4">
+          <h3 style="color:var(--navy);margin-bottom:.5rem">Almost done! Your contact details</h3>
+          <p style="color:var(--gray);font-size:.9rem;margin-bottom:1.5rem">We'll use these to confirm your booking and send a quote.</p>
+
+          <!-- Summary -->
+          <div class="summary-box" id="bookingSummary">
+            <h4><i class="fa-solid fa-clipboard-list" style="color:var(--teal)"></i> Booking Summary</h4>
+            <div class="summary-row"><span class="skey">Service</span><span class="sval" id="sumService">Not selected</span></div>
+            <hr class="summary-divider" />
+            <div class="summary-row"><span class="skey">Property</span><span class="sval" id="sumProp">-</span></div>
+            <div class="summary-row"><span class="skey">Address</span><span class="sval" id="sumAddr">-</span></div>
+            <hr class="summary-divider" />
+            <div class="summary-row"><span class="skey">Date</span><span class="sval" id="sumDate">-</span></div>
+            <div class="summary-row"><span class="skey">Time</span><span class="sval" id="sumTime">-</span></div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>First Name *</label>
+              <input type="text" id="firstName" placeholder="John" required />
+            </div>
+            <div class="form-group">
+              <label>Last Name *</label>
+              <input type="text" id="lastName" placeholder="Smith" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Phone Number *</label>
+              <input type="tel" id="phone" placeholder="04XX XXX XXX" required />
+            </div>
+            <div class="form-group">
+              <label>Email Address *</label>
+              <input type="email" id="email" placeholder="john@example.com" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>How did you hear about us?</label>
+            <select>
+              <option value="" disabled selected>Select</option>
+              <option>Google Search</option>
+              <option>Facebook</option>
+              <option>Instagram</option>
+              <option>Word of Mouth / Referral</option>
+              <option>Flyer / Letterbox</option>
+              <option>Other</option>
+            </select>
+          </div>
+
+          <label style="display:flex;align-items:flex-start;gap:.6rem;font-size:.88rem;color:var(--gray);cursor:pointer;margin-bottom:1rem;line-height:1.5">
+            <input type="checkbox" style="margin-top:.15rem;accent-color:var(--teal);flex-shrink:0" required />
+            I agree that Cleaners at Logan may contact me via phone or email regarding this booking request.
+          </label>
+
+          <div class="step-nav">
+            <button class="btn btn-back" onclick="goStep(3)"><i class="fa-solid fa-arrow-left"></i> Back</button>
+            <button class="btn btn-green booking-submit" onclick="submitBooking()">
+              <i class="fa-solid fa-calendar-check"></i> Confirm Booking Request
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- SIDEBAR -->
+      <div class="booking-sidebar">
+        <div class="guarantee-card">
+          <div class="g-icon">🛡️</div>
+          <h4>100% Bond Back Guarantee</h4>
+          <p>If your property manager flags anything, we'll return and re-clean at no extra cost.</p>
+        </div>
+
+        <div class="sidebar-card">
+          <h4><span class="icon"><i class="fa-solid fa-circle-check"></i></span> What's Included</h4>
+          <ul class="sidebar-list">
+            <li><span class="check"><i class="fa-solid fa-check"></i></span> All cleaning equipment provided</li>
+            <li><span class="check"><i class="fa-solid fa-check"></i></span> Professional-grade products</li>
+            <li><span class="check"><i class="fa-solid fa-check"></i></span> Trained, vetted cleaners</li>
+            <li><span class="check"><i class="fa-solid fa-check"></i></span> Fully insured team</li>
+            <li><span class="check"><i class="fa-solid fa-check"></i></span> On-time guarantee</li>
+            <li><span class="check"><i class="fa-solid fa-check"></i></span> Satisfaction guarantee</li>
+          </ul>
+        </div>
+
+        <div class="sidebar-card">
+          <h4><span class="icon"><i class="fa-solid fa-phone"></i></span> Need Help?</h4>
+          <p style="font-size:.9rem;color:var(--gray);margin-bottom:1rem">Prefer to book by phone? We're happy to help.</p>
+          <a href="tel:0487145901" class="btn btn-navy" style="width:100%;justify-content:center">
+            <i class="fa-solid fa-phone"></i> 0487 145 901
+          </a>
+          <a href="mailto:cleanersatlogan@gmail.com" class="btn btn-outline" style="width:100%;justify-content:center;color:var(--navy);border-color:var(--border);margin-top:.65rem">
+            <i class="fa-solid fa-envelope"></i> Email Us
+          </a>
+        </div>
+
+        <div class="sidebar-card">
+          <h4><span class="icon"><i class="fa-solid fa-star"></i></span> Recent Review</h4>
+          <div style="color:#f59e0b;font-size:.9rem;margin-bottom:.5rem">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p style="font-size:.88rem;color:#475569;font-style:italic;line-height:1.6">"Got my full bond back. Absolutely brilliant service — highly recommend Cleaners at Logan!"</p>
+          <p style="font-size:.8rem;color:var(--teal);font-weight:700;margin-top:.5rem">Sarah M. &mdash; Logan Central</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo logo">
+          <div class="logo-icon"><i class="fa-solid fa-house-chimney-user"></i></div>
+          <div class="logo-text"><strong>Cleaners at Logan</strong><span>Clean. Reliable. Trusted.</span></div>
+        </div>
+        <p>Professional cleaning services for homes, businesses and rental properties across Brisbane and Logan.</p>
+        <div class="footer-social">
+          <a href="#" class="social-btn"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" class="social-btn"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="social-btn"><i class="fa-brands fa-google"></i></a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-heading">Quick Links</div>
+        <ul class="footer-links">
+          <li><a href="index.html"><i class="fa-solid fa-chevron-right" style="font-size:.7rem;color:var(--teal)"></i> Home</a></li>
+          <li><a href="services.html"><i class="fa-solid fa-chevron-right" style="font-size:.7rem;color:var(--teal)"></i> Services</a></li>
+          <li><a href="about.html"><i class="fa-solid fa-chevron-right" style="font-size:.7rem;color:var(--teal)"></i> About Us</a></li>
+          <li><a href="booking.html"><i class="fa-solid fa-chevron-right" style="font-size:.7rem;color:var(--teal)"></i> Book Online</a></li>
+          <li><a href="contact.html"><i class="fa-solid fa-chevron-right" style="font-size:.7rem;color:var(--teal)"></i> Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-heading">Our Services</div>
+        <ul class="footer-links">
+          <li><a href="services.html#residential"><i class="fa-solid fa-chevron-right" style="font-size:.7rem;color:var(--teal)"></i> Residential</a></li>
+          <li><a href="services.html#commercial"><i class="fa-solid fa-chevron-right" style="font-size:.7rem;color:var(--teal)"></i> Commercial</a></li>
+          <li><a href="services.html#bond"><i class="fa-solid fa-chevron-right" style="font-size:.7rem;color:var(--teal)"></i> Bond Cleaning</a></li>
+          <li><a href="services.html#specialty"><i class="fa-solid fa-chevron-right" style="font-size:.7rem;color:var(--teal)"></i> Carpet Cleaning</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-heading">Contact Us</div>
+        <div class="footer-contact-item"><div class="icon"><i class="fa-solid fa-phone"></i></div><div><a href="tel:0487145901">0487 145 901</a></div></div>
+        <div class="footer-contact-item"><div class="icon"><i class="fa-solid fa-envelope"></i></div><div><a href="mailto:cleanersatlogan@gmail.com">cleanersatlogan@gmail.com</a></div></div>
+        <div class="footer-contact-item"><div class="icon"><i class="fa-solid fa-location-dot"></i></div><div>Southside &amp; Northside Brisbane and Logan Area</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="container">
+    <div class="footer-bottom">
+      <span>&copy; 2025 Cleaners at Logan. All rights reserved.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Success Modal -->
+<div class="modal-overlay" id="successModal">
+  <div class="modal-box">
+    <div class="modal-icon">🎉</div>
+    <h3>Booking Request Sent!</h3>
+    <p>Thank you! We've received your booking request and will call you back within the hour to confirm and provide your quote.</p>
+    <a href="index.html" class="btn btn-primary" style="display:inline-flex;justify-content:center">
+      <i class="fa-solid fa-house"></i> Back to Home
+    </a>
+  </div>
+</div>
+
+<script>
+  // Hamburger
+  document.getElementById('hamburger').addEventListener('click', () => {
+    document.getElementById('mobileNav').classList.toggle('open');
+  });
+
+  let currentStep = 1;
+  let selectedService = '';
+
+  function goStep(step) {
+    document.getElementById('step' + currentStep).classList.remove('active');
+    if (step === 4) updateSummary();
+    currentStep = step;
+    document.getElementById('step' + currentStep).classList.add('active');
+
+    // Update progress bar
+    document.querySelectorAll('.bp-step').forEach(el => {
+      const s = +el.dataset.step;
+      el.classList.remove('active','done');
+      if (s < step) el.classList.add('done');
+      else if (s === step) el.classList.add('active');
+    });
+
+    // Scroll to top of form
+    document.querySelector('.booking-form-card').scrollIntoView({ behavior:'smooth', block:'start' });
+  }
+
+  function selectType(el, service) {
+    document.querySelectorAll('.stype-card').forEach(c => c.classList.remove('selected'));
+    el.classList.add('selected');
+    selectedService = service;
+    document.getElementById('serviceSelect').value = '';
+  }
+
+  function toggleExtra(el) {
+    el.classList.toggle('checked');
+  }
+
+  function changeCount(id, delta) {
+    const el = document.getElementById(id);
+    let val = parseInt(el.textContent) + delta;
+    if (val < 0) val = 0;
+    if (val > 10) val = 10;
+    el.textContent = val;
+  }
+
+  function updateSummary() {
+    const svc = selectedService || document.getElementById('serviceSelect').value || 'Not selected';
+    const prop = document.getElementById('propType').value || '-';
+    const addr = document.getElementById('address').value || '-';
+    const date = document.getElementById('bookDate').value || '-';
+    const time = document.getElementById('bookTime').value || '-';
+    const beds = document.getElementById('bedrooms').textContent;
+    const baths = document.getElementById('bathrooms').textContent;
+
+    document.getElementById('sumService').textContent = svc;
+    document.getElementById('sumProp').textContent = prop + ' (' + beds + ' bed, ' + baths + ' bath)';
+    document.getElementById('sumAddr').textContent = addr;
+    document.getElementById('sumDate').textContent = date;
+    document.getElementById('sumTime').textContent = time;
+  }
+
+  function submitBooking() {
+    const firstName = document.getElementById('firstName').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    if (!firstName || !phone) {
+      alert('Please fill in your name and phone number to continue.');
+      return;
+    }
+    document.getElementById('successModal').classList.add('show');
+  }
+
+  // Set min date to today
+  const today = new Date().toISOString().split('T')[0];
+  document.getElementById('bookDate').min = today;
+  document.getElementById('altDate').min = today;
+</script>
+</body>
+</html>

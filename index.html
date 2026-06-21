@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cleaners at Logan | Professional Cleaning Brisbane &amp; Logan</title>
+  <meta name="description" content="Brisbane and Logan's most trusted cleaning specialists. Residential, commercial, bond, carpet, deep cleaning and more. Call 0487 145 901." />
+  <meta name="keywords" content="cleaners Logan, cleaning Brisbane, bond cleaning Logan, carpet cleaning Brisbane, end of lease cleaning, deep cleaning Logan" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar">
+  <div class="container">
+    <div class="navbar-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-icon"><i class="fa-solid fa-house-chimney-user"></i></div>
+        <div class="logo-text">
+          <strong>Cleaners</strong>
+          <span>at Logan</span>
+        </div>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li class="nav-dropdown">
+          <a href="services.html">Services <i class="fa-solid fa-chevron-down" style="font-size:.7rem"></i></a>
+          <ul class="dropdown-menu">
+            <li><a href="services.html#residential">Residential Cleaning</a></li>
+            <li><a href="services.html#commercial">Commercial Cleaning</a></li>
+            <li><a href="services.html#bond">Bond &amp; End of Lease</a></li>
+            <li><a href="services.html#specialty">Specialty Cleaning</a></li>
+          </ul>
+        </li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+
+      <div class="nav-right">
+        <a href="tel:0487145901" class="nav-phone">
+          <i class="fa-solid fa-phone icon"></i> 0487 145 901
+        </a>
+        <a href="booking.html" class="btn btn-primary">Book Now</a>
+      </div>
+
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-nav" id="mobileNav">
+    <div class="container">
+      <a href="index.html" class="active">Home</a>
+      <a href="services.html">Services</a>
+      <a href="about.html">About Us</a>
+      <a href="contact.html">Contact</a>
+      <a href="tel:0487145901"><i class="fa-solid fa-phone" style="color:var(--teal)"></i> 0487 145 901</a>
+      <a href="booking.html" class="btn btn-primary mobile-cta">Book a Cleaning</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== TRUST BAR ===== -->
+<div class="trust-bar">
+  <div class="container">
+    <div class="trust-bar-inner">
+      <div class="trust-item">
+        <div class="ti"><i class="fa-solid fa-shield-halved"></i></div>
+        <span>100% Bond Back Guarantee</span>
+      </div>
+      <div class="trust-item">
+        <div class="ti"><i class="fa-solid fa-clock"></i></div>
+        <span>Available 7 Days</span>
+      </div>
+      <div class="trust-item">
+        <div class="ti"><i class="fa-solid fa-award"></i></div>
+        <span>Fully Insured</span>
+      </div>
+      <div class="trust-item">
+        <div class="ti"><i class="fa-solid fa-thumbs-up"></i></div>
+        <span>500+ Happy Clients</span>
+      </div>
+      <div class="trust-item">
+        <div class="ti"><i class="fa-solid fa-star"></i></div>
+        <span>5-Star Rated Service</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-inner">
+      <div class="hero-content">
+        <div class="hero-label">
+          <i class="fa-solid fa-location-dot"></i>
+          Serving Brisbane &amp; Logan Area
+        </div>
+        <h1>We Clean.<br><span>You Relax.</span></h1>
+        <p class="hero-sub">
+          Professional cleaning services for homes, offices and rental properties across Southside Brisbane, Northside and the Logan area. Clean. Reliable. Trusted.
+        </p>
+        <div class="hero-btns">
+          <a href="booking.html" class="btn btn-primary">
+            <i class="fa-solid fa-calendar-check"></i> Book a Cleaning
+          </a>
+          <a href="tel:0487145901" class="btn btn-outline">
+            <i class="fa-solid fa-phone"></i> 0487 145 901
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div>
+            <div class="hero-stat-num">500+</div>
+            <div class="hero-stat-label">Happy Clients</div>
+          </div>
+          <div>
+            <div class="hero-stat-num">8+</div>
+            <div class="hero-stat-label">Service Types</div>
+          </div>
+          <div>
+            <div class="hero-stat-num">100%</div>
+            <div class="hero-stat-label">Bond Back Rate</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Quote Card -->
+      <div class="hero-card-wrap">
+        <div class="hero-card">
+          <h3><i class="fa-solid fa-bolt" style="color:var(--teal)"></i> Get a <span>Free Quote</span></h3>
+          <div class="hc-form" id="heroQuoteForm">
+            <input type="text" placeholder="Your Full Name" required />
+            <input type="tel" placeholder="Phone Number" required />
+            <select>
+              <option value="" disabled selected>Select Service</option>
+              <option>Residential Cleaning</option>
+              <option>Bond / End of Lease Cleaning</option>
+              <option>Carpet Cleaning</option>
+              <option>Deep Cleaning</option>
+              <option>Commercial Cleaning</option>
+              <option>Window Cleaning</option>
+              <option>Oven Cleaning</option>
+              <option>Upholstery / Rug Cleaning</option>
+            </select>
+            <input type="text" placeholder="Suburb / Area" />
+            <button type="button" onclick="submitQuote()" class="btn btn-primary" style="width:100%;justify-content:center">
+              <i class="fa-solid fa-paper-plane"></i> Send My Request
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SERVICES OVERVIEW ===== -->
+<section class="services-section">
+  <div class="container">
+    <div class="text-center">
+      <span class="section-label">What We Do</span>
+      <h2 class="section-title">Cleaning Services You Can <span>Count On</span></h2>
+      <p class="section-sub">From deep cleans to bond cleans, we cover every corner of your home or workplace.</p>
+    </div>
+    <div class="services-grid reveal">
+      <div class="service-card">
+        <div class="service-icon"><i class="fa-solid fa-house"></i></div>
+        <h3>Residential Cleaning</h3>
+        <p>Regular and one-off home cleaning tailored to your schedule. We leave your home spotless, every time.</p>
+        <a href="services.html#residential" class="service-link">Learn more <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="fa-solid fa-building"></i></div>
+        <h3>Commercial Cleaning</h3>
+        <p>Keep your office or business premises clean, hygienic and professional with our reliable commercial team.</p>
+        <a href="services.html#commercial" class="service-link">Learn more <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="fa-solid fa-key"></i></div>
+        <h3>Bond &amp; End of Lease</h3>
+        <p>Get your full bond back guaranteed. Comprehensive cleaning that meets real estate inspection standards.</p>
+        <a href="services.html#bond" class="service-link">Learn more <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="fa-solid fa-broom"></i></div>
+        <h3>Deep Cleaning</h3>
+        <p>A thorough top-to-bottom clean targeting every nook, surface and appliance your regular cleaner misses.</p>
+        <a href="services.html#specialty" class="service-link">Learn more <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="fa-solid fa-couch"></i></div>
+        <h3>Carpet &amp; Upholstery</h3>
+        <p>Hot water extraction and stain removal for carpets, rugs, lounges, armchairs and mattresses.</p>
+        <a href="services.html#specialty" class="service-link">Learn more <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="fa-solid fa-window-maximize"></i></div>
+        <h3>Window Cleaning</h3>
+        <p>Crystal-clear interior and exterior window cleaning — streak-free, every time.</p>
+        <a href="services.html#specialty" class="service-link">Learn more <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="fa-solid fa-fire-burner"></i></div>
+        <h3>Oven Cleaning</h3>
+        <p>We remove burnt-on grease and grime from ovens, grills and range hoods — no harsh chemicals left behind.</p>
+        <a href="services.html#specialty" class="service-link">Learn more <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="fa-solid fa-truck-moving"></i></div>
+        <h3>Move-In / Move-Out</h3>
+        <p>Moving in or out? We make the transition stress-free with a complete, ready-to-inspect clean.</p>
+        <a href="services.html#bond" class="service-link">Learn more <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+    </div>
+    <div class="text-center" style="margin-top:2.5rem">
+      <a href="services.html" class="btn btn-navy">
+        <i class="fa-solid fa-list"></i> View All Services
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== HOW IT WORKS ===== -->
+<section class="process-section">
+  <div class="container">
+    <div class="text-center">
+      <span class="section-label">Simple Process</span>
+      <h2 class="section-title">Book in <span>3 Easy Steps</span></h2>
+      <p class="section-sub">Getting a professional clean has never been easier. No fuss, no stress.</p>
+    </div>
+    <div class="process-grid reveal">
+      <div class="process-step">
+        <div class="step-num">1</div>
+        <h3>Book Online or Call</h3>
+        <p>Fill in our quick booking form or call us on <strong>0487 145 901</strong>. Tell us your service, date, and address — it takes under 2 minutes.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-num">2</div>
+        <h3>We Confirm &amp; Arrive</h3>
+        <p>We'll confirm your booking and show up on time with all the equipment and products needed to get the job done.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-num">3</div>
+        <h3>Sit Back &amp; Relax</h3>
+        <p>Our team handles everything. You come back to a spotless, fresh-smelling space — guaranteed to impress.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== WHY CHOOSE US ===== -->
+<section class="why-section">
+  <div class="container">
+    <div class="why-inner">
+      <div class="why-visual reveal">
+        <div class="why-big-stat">
+          <div class="num">100%</div>
+          <div class="label">Bond Back Guarantee</div>
+        </div>
+        <p style="color:rgba(255,255,255,.75);font-size:.95rem;line-height:1.7">
+          If your property manager isn't satisfied, we'll return and re-clean for free. No questions asked. That's our promise to every client.
+        </p>
+        <div class="why-badges">
+          <div class="why-badge"><span class="icon"><i class="fa-solid fa-shield-halved"></i></span> Fully Insured</div>
+          <div class="why-badge"><span class="icon"><i class="fa-solid fa-star"></i></span> 5-Star Rated</div>
+          <div class="why-badge"><span class="icon"><i class="fa-solid fa-clock"></i></span> 7 Days Available</div>
+          <div class="why-badge"><span class="icon"><i class="fa-solid fa-leaf"></i></span> Eco Friendly</div>
+          <div class="why-badge"><span class="icon"><i class="fa-solid fa-bolt"></i></span> Same Day Booking</div>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <span class="section-label">Why Choose Us</span>
+        <h2 class="section-title" style="margin-bottom:1.75rem">The <span>Cleaners at Logan</span> Difference</h2>
+        <div class="why-list">
+          <div class="why-item">
+            <div class="why-item-icon"><i class="fa-solid fa-user-shield"></i></div>
+            <div>
+              <h4>Vetted, Trusted Professionals</h4>
+              <p>All our cleaners are background-checked, trained, and experienced. You can trust who comes into your home.</p>
+            </div>
+          </div>
+          <div class="why-item">
+            <div class="why-item-icon"><i class="fa-solid fa-spray-can-sparkles"></i></div>
+            <div>
+              <h4>Professional-Grade Equipment</h4>
+              <p>We use commercial-grade cleaning products and tools — including hot water extraction for carpets and upholstery.</p>
+            </div>
+          </div>
+          <div class="why-item">
+            <div class="why-item-icon"><i class="fa-solid fa-calendar-check"></i></div>
+            <div>
+              <h4>Flexible Scheduling, 7 Days</h4>
+              <p>We work around your calendar. Early mornings, weekends, last-minute bookings — we're here when you need us.</p>
+            </div>
+          </div>
+          <div class="why-item">
+            <div class="why-item-icon"><i class="fa-solid fa-dollar-sign"></i></div>
+            <div>
+              <h4>Transparent, Upfront Pricing</h4>
+              <p>No hidden fees. We give you a clear quote before we start so you know exactly what to expect.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== STATS BAR ===== -->
+<div class="stats-bar">
+  <div class="container">
+    <div class="stats-inner">
+      <div class="stat-item stat-div">
+        <span class="stat-num" data-target="500">0</span>+
+        <div class="stat-label">Happy Clients</div>
+      </div>
+      <div class="stat-item stat-div">
+        <span class="stat-num" data-target="1200">0</span>+
+        <div class="stat-label">Jobs Completed</div>
+      </div>
+      <div class="stat-item stat-div">
+        <span class="stat-num" data-target="15">0</span>+
+        <div class="stat-label">Suburbs Serviced</div>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">100%</span>
+        <div class="stat-label">Bond Back Rate</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section class="testimonials-section">
+  <div class="container">
+    <div class="text-center">
+      <span class="section-label">Customer Reviews</span>
+      <h2 class="section-title">What Our <span>Clients Say</span></h2>
+      <p class="section-sub">Real reviews from real people across Brisbane and Logan.</p>
+    </div>
+    <div class="testimonials-grid reveal">
+      <div class="testimonial-card">
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="testimonial-text">Absolutely brilliant bond clean. Got my full bond back without any issues. The team was on time, professional and left the place looking brand new. Would 100% recommend to anyone moving out.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar" style="background:var(--teal)">S</div>
+          <div>
+            <div class="author-name">Sarah M.</div>
+            <div class="author-area"><i class="fa-solid fa-location-dot" style="color:var(--teal);font-size:.75rem"></i> Logan Central</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="testimonial-text">Used Cleaners at Logan for a deep clean before moving in. The carpet and oven were in a terrible state but they transformed the whole place. Honestly can't believe it's the same house. Very impressed.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar" style="background:var(--navy)">J</div>
+          <div>
+            <div class="author-name">James T.</div>
+            <div class="author-area"><i class="fa-solid fa-location-dot" style="color:var(--teal);font-size:.75rem"></i> Springwood</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="testimonial-text">We've been using their fortnightly residential service for 6 months now. Always on time, always thorough, always pleasant. Our home has never been cleaner. Great communication too.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar" style="background:var(--green)">P</div>
+          <div>
+            <div class="author-name">Priya K.</div>
+            <div class="author-area"><i class="fa-solid fa-location-dot" style="color:var(--teal);font-size:.75rem"></i> Sunnybank Hills</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="text-center" style="margin-top:2rem">
+      <a href="https://g.page/r/" target="_blank" class="btn btn-outline" style="color:var(--navy);border-color:var(--border)">
+        <i class="fa-brands fa-google" style="color:#4285f4"></i> Leave Us a Google Review
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SERVICE AREAS ===== -->
+<section class="areas-section">
+  <div class="container">
+    <div class="text-center">
+      <span class="section-label" style="color:rgba(255,255,255,.6)">Where We Work</span>
+      <h2 class="section-title">Areas We <span>Service</span></h2>
+      <p class="section-sub">Proudly serving Southside and Northside Brisbane, Logan and surrounding suburbs.</p>
+    </div>
+    <div class="areas-grid reveal">
+      <div class="area-tag"><span class="pin"><i class="fa-solid fa-location-dot"></i></span> Logan Central</div>
+      <div class="area-tag"><span class="pin"><i class="fa-solid fa-location-dot"></i></span> Browns Plains</div>
+      <div class="area-tag"><span class="pin"><i class="fa-solid fa-location-dot"></i></span> Springwood</div>
+      <div class="area-tag"><span class="pin"><i class="fa-solid fa-location-dot"></i></span> Beenleigh</div>
+      <div class="area-tag"><span class="pin"><i class="fa-solid fa-location-dot"></i></span> Sunnybank</div>
+      <div class="area-tag"><span class="pin"><i class="fa-solid fa-location-dot"></i></span> Sunnybank Hills</div>
+      <div class="area-tag"><span class="pin"><i class="fa-solid fa-location-dot"></i></span> Runcorn</div>
+      <div class="area-tag"><span class="pin"><i class="fa-solid fa-location-dot"></i></span> Calamvale</div>
+      <div class="area-tag"><span class="pin"><i class="fa-solid fa-location-dot"></i></span> Mount Gravatt</div>
+      <div class="area-tag"><span class="pin"><i class="fa-solid fa-location-dot"></i></span> Eight Mile Plains</div>
+      <div class="area-tag"><span class="pin"><i class="fa-solid fa-location-dot"></i></span> Rochedale</div>
+      <div class="area-tag"><span class="pin"><i class="fa-solid fa-location-dot"></i></span> Slacks Creek</div>
+      <div class="area-tag"><span class="pin"><i class="fa-solid fa-location-dot"></i></span> Underwood</div>
+      <div class="area-tag"><span class="pin"><i class="fa-solid fa-location-dot"></i></span> Loganholme</div>
+      <div class="area-tag"><span class="pin"><i class="fa-solid fa-location-dot"></i></span> Brisbane CBD</div>
+      <div class="area-tag"><span class="pin"><i class="fa-solid fa-location-dot"></i></span> &amp; surrounding areas</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section class="faq-section">
+  <div class="container">
+    <div class="text-center">
+      <span class="section-label">FAQ</span>
+      <h2 class="section-title">Frequently Asked <span>Questions</span></h2>
+      <p class="section-sub">Got questions? We've got answers. Or just call us on 0487 145 901.</p>
+    </div>
+    <div class="faq-grid reveal">
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          Do you guarantee the bond back? <span class="arrow"><i class="fa-solid fa-chevron-down"></i></span>
+        </div>
+        <div class="faq-a">Yes — we offer a 100% bond back guarantee on all end-of-lease and bond cleans. If your property manager identifies any issues, we'll return and re-clean those areas at no extra charge.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          How do I book a cleaning service? <span class="arrow"><i class="fa-solid fa-chevron-down"></i></span>
+        </div>
+        <div class="faq-a">Simply fill out our online booking form, call us on 0487 145 901, or email cleanersatlogan@gmail.com. We'll confirm your time slot and provide a clear quote before we begin.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          Do you bring your own cleaning products and equipment? <span class="arrow"><i class="fa-solid fa-chevron-down"></i></span>
+        </div>
+        <div class="faq-a">Absolutely. Our team arrives fully equipped with professional-grade cleaning products and machinery — including hot water extraction units for carpets and upholstery. You don't need to provide anything.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          Can you handle last-minute or same-day bookings? <span class="arrow"><i class="fa-solid fa-chevron-down"></i></span>
+        </div>
+        <div class="faq-a">We do our best to accommodate urgent bookings. Call us directly on 0487 145 901 and we'll check availability and get a cleaner to you as quickly as possible.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          What areas do you service? <span class="arrow"><i class="fa-solid fa-chevron-down"></i></span>
+        </div>
+        <div class="faq-a">We cover Southside and Northside Brisbane and the Logan area, including Logan Central, Browns Plains, Springwood, Sunnybank, Calamvale, Runcorn, Beenleigh and many more suburbs.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          Are your cleaners insured? <span class="arrow"><i class="fa-solid fa-chevron-down"></i></span>
+        </div>
+        <div class="faq-a">Yes, all our staff are fully insured and have been background-checked. You can have complete peace of mind welcoming us into your property.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA BANNER ===== -->
+<section class="cta-banner">
+  <div class="container">
+    <span class="section-label" style="color:rgba(255,255,255,.75);background:rgba(255,255,255,.15);padding:.35rem .85rem;border-radius:50px;border:none">Ready to Book?</span>
+    <h2 style="margin-top:.75rem">Your Cleanest Home Starts Today</h2>
+    <p>Join 500+ satisfied clients across Brisbane and Logan. Get a free quote in minutes.</p>
+    <div class="cta-btns">
+      <a href="booking.html" class="btn btn-white">
+        <i class="fa-solid fa-calendar-check"></i> Book a Cleaning Now
+      </a>
+      <a href="tel:0487145901" class="btn btn-outline">
+        <i class="fa-solid fa-phone"></i> Call 0487 145 901
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo logo">
+          <div class="logo-icon"><i class="fa-solid fa-house-chimney-user"></i></div>
+          <div class="logo-text">
+            <strong>Cleaners at Logan</strong>
+            <span>Clean. Reliable. Trusted.</span>
+          </div>
+        </div>
+        <p>Professional cleaning services for homes, businesses and rental properties across Brisbane and Logan. We show up on time, work with care, and leave your space spotless.</p>
+        <div class="footer-social">
+          <a href="#" class="social-btn" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" class="social-btn" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="social-btn" aria-label="Google"><i class="fa-brands fa-google"></i></a>
+        </div>
+      </div>
+
+      <div>
+        <div class="footer-heading">Quick Links</div>
+        <ul class="footer-links">
+          <li><a href="index.html"><i class="fa-solid fa-chevron-right" style="font-size:.7rem;color:var(--teal)"></i> Home</a></li>
+          <li><a href="services.html"><i class="fa-solid fa-chevron-right" style="font-size:.7rem;color:var(--teal)"></i> Services</a></li>
+          <li><a href="about.html"><i class="fa-solid fa-chevron-right" style="font-size:.7rem;color:var(--teal)"></i> About Us</a></li>
+          <li><a href="booking.html"><i class="fa-solid fa-chevron-right" style="font-size:.7rem;color:var(--teal)"></i> Book Online</a></li>
+          <li><a href="contact.html"><i class="fa-solid fa-chevron-right" style="font-size:.7rem;color:var(--teal)"></i> Contact</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="footer-heading">Our Services</div>
+        <ul class="footer-links">
+          <li><a href="services.html#residential"><i class="fa-solid fa-chevron-right" style="font-size:.7rem;color:var(--teal)"></i> Residential Cleaning</a></li>
+          <li><a href="services.html#commercial"><i class="fa-solid fa-chevron-right" style="font-size:.7rem;color:var(--teal)"></i> Commercial Cleaning</a></li>
+          <li><a href="services.html#bond"><i class="fa-solid fa-chevron-right" style="font-size:.7rem;color:var(--teal)"></i> Bond Cleaning</a></li>
+          <li><a href="services.html#specialty"><i class="fa-solid fa-chevron-right" style="font-size:.7rem;color:var(--teal)"></i> Carpet Cleaning</a></li>
+          <li><a href="services.html#specialty"><i class="fa-solid fa-chevron-right" style="font-size:.7rem;color:var(--teal)"></i> Window Cleaning</a></li>
+          <li><a href="services.html#specialty"><i class="fa-solid fa-chevron-right" style="font-size:.7rem;color:var(--teal)"></i> Oven Cleaning</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="footer-heading">Contact Us</div>
+        <div class="footer-contact-item">
+          <div class="icon"><i class="fa-solid fa-phone"></i></div>
+          <div><a href="tel:0487145901">0487 145 901</a></div>
+        </div>
+        <div class="footer-contact-item">
+          <div class="icon"><i class="fa-solid fa-envelope"></i></div>
+          <div><a href="mailto:cleanersatlogan@gmail.com">cleanersatlogan@gmail.com</a></div>
+        </div>
+        <div class="footer-contact-item">
+          <div class="icon"><i class="fa-solid fa-location-dot"></i></div>
+          <div>Southside &amp; Northside Brisbane and Logan Area</div>
+        </div>
+        <div class="footer-contact-item">
+          <div class="icon"><i class="fa-solid fa-clock"></i></div>
+          <div>Mon – Sun: 7:00 AM – 7:00 PM</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="container">
+    <div class="footer-bottom">
+      <span>&copy; 2025 Cleaners at Logan. All rights reserved.</span>
+      <span>Made with care for Logan &amp; Brisbane</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Floating Buttons -->
+<div class="phone-float">
+  <a href="booking.html" class="pf-btn pf-book">
+    <i class="fa-solid fa-calendar-check"></i> Book Now
+  </a>
+  <a href="tel:0487145901" class="pf-btn pf-call" title="Call us">
+    <i class="fa-solid fa-phone"></i>
+  </a>
+</div>
+
+<!-- Success Modal -->
+<div class="modal-overlay" id="successModal">
+  <div class="modal-box">
+    <div class="modal-icon">&#10003;</div>
+    <h3>Quote Request Sent!</h3>
+    <p>Thanks! We've received your request and will call you back within the hour to confirm your booking and provide a quote.</p>
+    <a href="booking.html" class="btn btn-primary" onclick="document.getElementById('successModal').classList.remove('show')" style="display:inline-flex;justify-content:center">
+      <i class="fa-solid fa-calendar-check"></i> Book Online Instead
+    </a>
+  </div>
+</div>
+
+<script>
+  // Hamburger
+  const hamburger = document.getElementById('hamburger');
+  const mobileNav = document.getElementById('mobileNav');
+  hamburger.addEventListener('click', () => mobileNav.classList.toggle('open'));
+
+  // FAQ Toggle
+  function toggleFaq(el) {
+    const item = el.parentElement;
+    const wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!wasOpen) item.classList.add('open');
+  }
+
+  // Quote form submit
+  function submitQuote() {
+    document.getElementById('successModal').classList.add('show');
+  }
+  document.getElementById('successModal').addEventListener('click', function(e) {
+    if (e.target === this) this.classList.remove('show');
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  reveals.forEach(r => observer.observe(r));
+
+  // Counter animation
+  const counters = document.querySelectorAll('.stat-num[data-target]');
+  const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const el = e.target;
+        const target = +el.dataset.target;
+        const step = Math.ceil(target / 60);
+        let current = 0;
+        const timer = setInterval(() => {
+          current = Math.min(current + step, target);
+          el.textContent = current;
+          if (current >= target) clearInterval(timer);
+        }, 25);
+        counterObserver.unobserve(el);
+      }
+    });
+  }, { threshold: 0.5 });
+  counters.forEach(c => counterObserver.observe(c));
+</script>
+</body>
+</html>

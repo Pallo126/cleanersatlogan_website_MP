@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us | Cleaners at Logan</title>
+  <meta name="description" content="Contact Cleaners at Logan. Call 0487 145 901 or email cleanersatlogan@gmail.com for cleaning services across Brisbane and Logan." />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="container">
+    <div class="navbar-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-icon"><i class="fa-solid fa-house-chimney-user"></i></div>
+        <div class="logo-text"><strong>Cleaners</strong><span>at Logan</span></div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contact.html" class="active">Contact</a></li>
+      </ul>
+      <div class="nav-right">
+        <a href="tel:0487145901" class="nav-phone"><i class="fa-solid fa-phone icon"></i> 0487 145 901</a>
+        <a href="booking.html" class="btn btn-primary">Book Now</a>
+      </div>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="mobile-nav" id="mobileNav">
+    <div class="container">
+      <a href="index.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="about.html">About Us</a>
+      <a href="contact.html" class="active">Contact</a>
+      <a href="tel:0487145901"><i class="fa-solid fa-phone" style="color:var(--teal)"></i> 0487 145 901</a>
+      <a href="booking.html" class="btn btn-primary mobile-cta">Book a Cleaning</a>
+    </div>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="index.html">Home</a>
+      <i class="fa-solid fa-chevron-right" style="font-size:.65rem"></i>
+      <span>Contact</span>
+    </div>
+    <h1>Get in Touch</h1>
+    <p>Have a question, need a quote, or ready to book? We'd love to hear from you. We typically respond within the hour.</p>
+  </div>
+</section>
+
+<!-- CONTACT SECTION -->
+<section style="background:var(--light)">
+  <div class="container">
+    <div class="contact-grid reveal">
+
+      <!-- Contact Info -->
+      <div class="contact-info">
+        <div class="contact-card">
+          <div class="cc-icon"><i class="fa-solid fa-phone"></i></div>
+          <div>
+            <h4>Call Us</h4>
+            <p>The fastest way to reach us. We're available 7 days a week.</p>
+            <a href="tel:0487145901" style="color:var(--teal);font-weight:700;font-size:1.05rem;margin-top:.4rem;display:block">0487 145 901</a>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <div class="cc-icon"><i class="fa-solid fa-envelope"></i></div>
+          <div>
+            <h4>Email Us</h4>
+            <p>Send us a message and we'll get back to you promptly.</p>
+            <a href="mailto:cleanersatlogan@gmail.com" style="color:var(--teal);font-weight:700;margin-top:.4rem;display:block">cleanersatlogan@gmail.com</a>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <div class="cc-icon"><i class="fa-solid fa-location-dot"></i></div>
+          <div>
+            <h4>Service Area</h4>
+            <p>Southside and Northside Brisbane and the Logan area, including Logan Central, Browns Plains, Sunnybank, Springwood, Calamvale, Beenleigh and more.</p>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <div class="cc-icon"><i class="fa-solid fa-clock"></i></div>
+          <div>
+            <h4>Hours of Operation</h4>
+            <p>
+              Monday to Friday: 7:00 AM &ndash; 7:00 PM<br />
+              Saturday: 7:00 AM &ndash; 6:00 PM<br />
+              Sunday: 8:00 AM &ndash; 5:00 PM<br />
+              <strong style="color:var(--teal)">After-hours bookings available on request.</strong>
+            </p>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <div class="cc-icon" style="background:linear-gradient(135deg,#1877F2,#1877F2)"><i class="fa-brands fa-facebook-f"></i></div>
+          <div>
+            <h4>Follow Us</h4>
+            <p>Stay up to date with tips, offers and before/after results on social media.</p>
+            <div style="display:flex;gap:.6rem;margin-top:.6rem">
+              <a href="#" class="social-btn"><i class="fa-brands fa-facebook-f"></i></a>
+              <a href="#" class="social-btn"><i class="fa-brands fa-instagram"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Form -->
+      <div class="contact-form-card reveal">
+        <h3><i class="fa-solid fa-paper-plane" style="color:var(--teal)"></i> Send Us a Message</h3>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name *</label>
+            <input type="text" id="cfFirstName" placeholder="John" />
+          </div>
+          <div class="form-group">
+            <label>Last Name *</label>
+            <input type="text" id="cfLastName" placeholder="Smith" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Phone Number *</label>
+            <input type="tel" id="cfPhone" placeholder="04XX XXX XXX" />
+          </div>
+          <div class="form-group">
+            <label>Email Address *</label>
+            <input type="email" id="cfEmail" placeholder="john@example.com" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Suburb / Area</label>
+          <input type="text" id="cfSuburb" placeholder="e.g. Logan Central, Springwood" />
+        </div>
+
+        <div class="form-group">
+          <label>Service You're Interested In</label>
+          <select id="cfService">
+            <option value="" disabled selected>Select a service</option>
+            <option>Residential / Standard Cleaning</option>
+            <option>Bond / End of Lease Cleaning</option>
+            <option>Deep Cleaning</option>
+            <option>Commercial / Office Cleaning</option>
+            <option>Carpet Cleaning</option>
+            <option>Window Cleaning</option>
+            <option>Oven Cleaning</option>
+            <option>Upholstery / Rug Cleaning</option>
+            <option>Pet Stain &amp; Odour Removal</option>
+            <option>Other / Multiple</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Your Message *</label>
+          <textarea id="cfMessage" placeholder="Tell us about your cleaning needs, preferred date, property size, or any other details..."></textarea>
+        </div>
+
+        <label style="display:flex;align-items:flex-start;gap:.6rem;font-size:.88rem;color:var(--gray);cursor:pointer;margin-bottom:1.25rem;line-height:1.5">
+          <input type="checkbox" style="margin-top:.15rem;accent-color:var(--teal);flex-shrink:0" />
+          I agree to be contacted by Cleaners at Logan via phone or email regarding my enquiry.
+        </label>
+
+        <button class="btn btn-primary" style="width:100%;justify-content:center;font-size:1rem;padding:1rem" onclick="submitContact()">
+          <i class="fa-solid fa-paper-plane"></i> Send Message
+        </button>
+
+        <div class="map-embed" style="margin-top:1.75rem">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d226618.62792069163!2d152.9345145!3d-27.7167!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6b914d2c85cc1b65%3A0xa2bcc5e2fc8a6f74!2sLogan%20City%20QLD!5e0!3m2!1sen!2sau!4v1700000000000!5m2!1sen!2sau"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Logan City, Queensland">
+          </iframe>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- QUICK CONTACT BAR -->
+<div class="trust-bar">
+  <div class="container">
+    <div class="trust-bar-inner">
+      <div class="trust-item">
+        <div class="ti"><i class="fa-solid fa-bolt"></i></div>
+        <span>Fast Response &mdash; Usually Within 1 Hour</span>
+      </div>
+      <div class="trust-item">
+        <div class="ti"><i class="fa-solid fa-phone"></i></div>
+        <a href="tel:0487145901" style="color:inherit;font-weight:700">0487 145 901</a>
+      </div>
+      <div class="trust-item">
+        <div class="ti"><i class="fa-solid fa-envelope"></i></div>
+        <a href="mailto:cleanersatlogan@gmail.com" style="color:inherit">cleanersatlogan@gmail.com</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<section class="cta-banner">
+  <div class="container">
+    <h2>Ready to Book?</h2>
+    <p>Skip the form and book directly online. Takes less than 3 minutes.</p>
+    <div class="cta-btns">
+      <a href="booking.html" class="btn btn-white"><i class="fa-solid fa-calendar-check"></i> Book a Cleaning Now</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo logo">
+          <div class="logo-icon"><i class="fa-solid fa-house-chimney-user"></i></div>
+          <div class="logo-text"><strong>Cleaners at Logan</strong><span>Clean. Reliable. Trusted.</span></div>
+        </div>
+        <p>Professional cleaning services for homes, businesses and rental properties across Brisbane and Logan.</p>
+        <div class="footer-social">
+          <a href="#" class="social-btn"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" class="social-btn"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="social-btn"><i class="fa-brands fa-google"></i></a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-heading">Quick Links</div>
+        <ul class="footer-links">
+          <li><a href="index.html"><i class="fa-solid fa-chevron-right" style="font-size:.7rem;color:var(--teal)"></i> Home</a></li>
+          <li><a href="services.html"><i class="fa-solid fa-chevron-right" style="font-size:.7rem;color:var(--teal)"></i> Services</a></li>
+          <li><a href="about.html"><i class="fa-solid fa-chevron-right" style="font-size:.7rem;color:var(--teal)"></i> About Us</a></li>
+          <li><a href="booking.html"><i class="fa-solid fa-chevron-right" style="font-size:.7rem;color:var(--teal)"></i> Book Online</a></li>
+          <li><a href="contact.html"><i class="fa-solid fa-chevron-right" style="font-size:.7rem;color:var(--teal)"></i> Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-heading">Our Services</div>
+        <ul class="footer-links">
+          <li><a href="services.html#residential"><i class="fa-solid fa-chevron-right" style="font-size:.7rem;color:var(--teal)"></i> Residential</a></li>
+          <li><a href="services.html#commercial"><i class="fa-solid fa-chevron-right" style="font-size:.7rem;color:var(--teal)"></i> Commercial</a></li>
+          <li><a href="services.html#bond"><i class="fa-solid fa-chevron-right" style="font-size:.7rem;color:var(--teal)"></i> Bond Cleaning</a></li>
+          <li><a href="services.html#specialty"><i class="fa-solid fa-chevron-right" style="font-size:.7rem;color:var(--teal)"></i> Carpet Cleaning</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-heading">Contact Us</div>
+        <div class="footer-contact-item"><div class="icon"><i class="fa-solid fa-phone"></i></div><div><a href="tel:0487145901">0487 145 901</a></div></div>
+        <div class="footer-contact-item"><div class="icon"><i class="fa-solid fa-envelope"></i></div><div><a href="mailto:cleanersatlogan@gmail.com">cleanersatlogan@gmail.com</a></div></div>
+        <div class="footer-contact-item"><div class="icon"><i class="fa-solid fa-location-dot"></i></div><div>Southside &amp; Northside Brisbane and Logan Area</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="container">
+    <div class="footer-bottom">
+      <span>&copy; 2025 Cleaners at Logan. All rights reserved.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="phone-float">
+  <a href="booking.html" class="pf-btn pf-book"><i class="fa-solid fa-calendar-check"></i> Book Now</a>
+  <a href="tel:0487145901" class="pf-btn pf-call"><i class="fa-solid fa-phone"></i></a>
+</div>
+
+<!-- Success Modal -->
+<div class="modal-overlay" id="successModal">
+  <div class="modal-box">
+    <div class="modal-icon">✅</div>
+    <h3>Message Sent!</h3>
+    <p>Thanks for reaching out! We'll get back to you within the hour. If it's urgent, call us directly on 0487 145 901.</p>
+    <button class="btn btn-primary" onclick="document.getElementById('successModal').classList.remove('show')" style="display:inline-flex;justify-content:center">
+      Close
+    </button>
+  </div>
+</div>
+
+<script>
+  document.getElementById('hamburger').addEventListener('click', () => {
+    document.getElementById('mobileNav').classList.toggle('open');
+  });
+
+  function submitContact() {
+    const name = document.getElementById('cfFirstName').value.trim();
+    const phone = document.getElementById('cfPhone').value.trim();
+    if (!name || !phone) {
+      alert('Please fill in your name and phone number.');
+      return;
+    }
+    document.getElementById('successModal').classList.add('show');
+  }
+
+  document.getElementById('successModal').addEventListener('click', function(e) {
+    if (e.target === this) this.classList.remove('show');
+  });
+
+  const observer = new IntersectionObserver(e => e.forEach(el => { if (el.isIntersecting) el.target.classList.add('visible'); }), { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(r => observer.observe(r));
+</script>
+</body>
+</html>
